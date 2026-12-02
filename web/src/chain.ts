@@ -14,12 +14,13 @@ export const aevumTestnet = defineChain({
 
 export const TUSD8: Address = (import.meta.env.VITE_TUSD8_ADDRESS as Address) ?? "0x456569838f1d43009A91ebA4263147Afd7233483";
 
-// Filled from web/.env (see .env.example). Defaults are placeholders so the
-// UI still renders before deployment; set real addresses for the demo.
-export const VAULT: Address = (import.meta.env.VITE_VAULT_ADDRESS as Address) ?? "0x0000000000000000000000000000000000000000";
-export const CHECKOUT: Address = (import.meta.env.VITE_CHECKOUT_ADDRESS as Address) ?? "0x0000000000000000000000000000000000000000";
-export const DEPLOY_BLOCK = BigInt(import.meta.env.VITE_DEPLOY_BLOCK ?? "0");
-export const DEMO_OWNER: Address | undefined = import.meta.env.VITE_DEMO_OWNER as Address | undefined;
+// Live Aevum testnet deployment (see docs/deployment.md). Env vars in
+// web/.env can override these; the defaults make the static build point at
+// the real deployment so read-only mode works with no wallet and no setup.
+export const VAULT: Address = (import.meta.env.VITE_VAULT_ADDRESS as Address) ?? "0xCb9Fcf2f3f9E0DAd0B15Ec095B5ec9b99D672F92";
+export const CHECKOUT: Address = (import.meta.env.VITE_CHECKOUT_ADDRESS as Address) ?? "0x941F483Cd7C7B61245D29D6583a3B562Ef84b057";
+export const DEPLOY_BLOCK = BigInt(import.meta.env.VITE_DEPLOY_BLOCK ?? "4651193");
+export const DEMO_OWNER: Address | undefined = (import.meta.env.VITE_DEMO_OWNER as Address | undefined) ?? "0xe06c55aE19E68cB1dF32FCdd2A8fd97A691d1281";
 
 export const publicClient = createPublicClient({ chain: aevumTestnet, transport: http() });
 

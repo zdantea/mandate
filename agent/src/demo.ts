@@ -302,9 +302,19 @@ async function main() {
   );
 
   step("Audit summary (from contract events)");
-  const paid = await publicClient.getContractEvents({
-    address: vault, abi: vaultAbi, eventName: "Paid", fromBlock: 0n,
-  });
+  // Aevum caps eth_getLogs at 1,000 blocks per call, so scan in chunks
+  // starting at FROM_BLOCK (set it to the deploy block on testnet).
+  const fromBlock = BigInt(process.env.FROM_BLOCK ?? "0");
+  const latest = await publicClient.getBlockNumber();
+  const paid: any[] = [];
+  for (let from = fromBlock; from <= latest; from += 1000n) {
+    const to = from + 999n > latest ? latest : from + 999n;
+    paid.push(
+      ...(await publicClient.getContractEvents({
+        address: vault, abi: vaultAbi, eventName: "Paid", fromBlock: from, toBlock: to,
+      })),
+    );
+  }
   for (const e of paid) {
     const a: any = e.args;
     console.log(`  Paid ${fmt(a.amount)} → ${a.payee} (invoice ${a.invoiceId.slice(0, 10)}…) tx ${txLink(e.transactionHash)}`);
