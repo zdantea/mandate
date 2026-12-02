@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+agent/demo-report-*.json
+agent/video-state.json
+*.log
+.DS_Store
