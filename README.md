@@ -15,6 +15,10 @@ on-chain event, so the audit trail is public and verifiable.
 Built for **Aevum Builder Challenge #1** (QDay × DoraHacks), track:
 *Native AI Assistants* / *Decentralized Payments*.
 
+**Live demo:** https://muse.ai/s/mandate-demo-aevum-exd6sxe45xntx0xw/ZN51F90xUhWPB2dK76OBbWReYkb-WZnNJ2WtKg5p3eA
+(read-only mode works without a wallet — it reads the demo mandate and
+audit trail straight from Aevum testnet, chain 44005.)
+
 ## The problem
 
 AI agents increasingly need to pay for things: API calls, data, GPU time,
